@@ -1,0 +1,51 @@
+AeroSense AI - Evaluation Results
+==================================================
+
+
+----- Leakage audit (Decision Tree unless named) -----
+Setup                                                                                       Acc  BalAcc
+Original: today's category, PM2.5 in the inputs, random split                             0.995   0.666
+Today's category, PM2.5 and PM10 removed, random split                                    0.825   0.365
+Fixed: tomorrow's category, chronological split - Majority class                          0.945   0.333
+Fixed: tomorrow's category, chronological split - Persistence (tomorrow = today)          0.921   0.412
+Fixed: tomorrow's category, chronological split - KNN (k=15)                              0.948   0.527
+Fixed: tomorrow's category, chronological split - Decision Tree (depth 4)                 0.948   0.369
+
+
+----- Tomorrow's AQI category (chronological split) -----
+Model                               Acc  BalAcc  MacroF1
+Majority class                    0.945   0.333    0.324
+Persistence (tomorrow = today)    0.921   0.412    0.410
+KNN (k=15)                        0.948   0.527    0.508
+Decision Tree (depth 4)           0.948   0.369    0.385
+
+
+----- KNN (k=15): Classification Report -----
+              precision    recall  f1-score   support
+
+    Moderate       0.50      0.61      0.55        18
+   Unhealthy       0.98      0.97      0.97       345
+   Hazardous       0.00      0.00      0.00         2
+
+    accuracy                           0.95       365
+   macro avg       0.49      0.53      0.51       365
+weighted avg       0.95      0.95      0.95       365
+
+
+----- Decision Tree (depth 4): Classification Report -----
+              precision    recall  f1-score   support
+
+    Moderate       0.50      0.11      0.18        18
+   Unhealthy       0.95      1.00      0.97       345
+   Hazardous       0.00      0.00      0.00         2
+
+    accuracy                           0.95       365
+   macro avg       0.48      0.37      0.39       365
+weighted avg       0.93      0.95      0.93       365
+
+
+----- Neural Network: tomorrow's PM2.5 (chronological split) -----
+Test MSE : 91.342
+Test MAE : 7.736 ug/m3
+Persistence baseline MAE : 10.296 ug/m3
+

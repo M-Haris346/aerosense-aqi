@@ -1,0 +1,12 @@
+# AeroSense Atmospheric theme for Streamlit
+# These values style the built-in Streamlit widgets to match the brand.
+
+[theme]
+primaryColor = "#00B4D8"            # Sky Cyan accent (buttons, sliders)
+backgroundColor = "#F8FAFC"         # Cloud background
+secondaryBackgroundColor = "#FFFFFF" # Cards / sidebar surfaces
+textColor = "#1E293B"               # Charcoal body text
+font = "sans serif"
+
+[server]
+headless = true                     # Don't auto-open a browser on some setups

@@ -1,0 +1,16 @@
+# AeroSense - dependencies
+#
+# Python version note:
+#   TensorFlow ships wheels for Python 3.10 - 3.12 (no 3.13/3.14 yet).
+#   - On Python 3.10-3.12 -> the real Keras/TensorFlow model is used.
+#   - On Python 3.13/3.14 -> tensorflow is skipped automatically and the
+#     project falls back to a scikit-learn neural network so it still runs.
+#   For the genuine Keras path, use Python 3.11 or 3.12.
+
+pandas>=1.5
+numpy>=1.23
+matplotlib>=3.6
+seaborn>=0.12
+scikit-learn>=1.2
+streamlit>=1.30
+tensorflow>=2.12 ; python_version < "3.13"   # skipped on 3.13+ (no wheel)
