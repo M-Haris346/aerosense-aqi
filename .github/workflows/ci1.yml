@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      AEROSENSE_BACKEND: sklearn   # reproducible: scikit-learn network, no TensorFlow
+      MPLBACKEND: Agg
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install (without TensorFlow)
+        run: |
+          grep -v tensorflow requirements.txt > /tmp/req.txt
+          pip install -r /tmp/req.txt pytest ruff
+      - run: ruff check .
+      - run: pytest -q
+      - name: Run the full CLI pipeline
+        run: python main.py
